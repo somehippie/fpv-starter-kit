@@ -2,17 +2,55 @@
 
 ## Controller: RadioMaster Pocket 2
 
-A compact, pocket-sized ELRS 2.4GHz transmitter — good for both sim use (via USB) and real flying (built-in ELRS module), which is what makes it a fit for both halves of this build.
+A compact, pocket-sized 2.4GHz transmitter — good for both sim use (via USB) and real flying, which is what makes it a fit for both halves of this build. **Only the ELRS version flies an ELRS drone.** Read the warning below before buying.
+
+### Warning: buy the ELRS version, not the CC2500 version
+
+The Pocket (and many other radios) is sold in two versions that look identical and cost about the same. The difference is the radio chip inside, and it decides which drones the radio can fly. This build's Pocket turned out to be the **CC2500** version, which can't bind to the Meteor75 Pro II's ELRS receiver. It was only discovered on first-flight day, after every part had arrived.
+
+| Radio version | Speaks | Flies an ELRS drone (e.g. Meteor75 Pro II)? | Works with sims over USB? |
+|---|---|---|---|
+| **ELRS** | ExpressLRS 2.4GHz | ✅ Yes | ✅ Yes |
+| **CC2500** | Multiprotocol: FrSky D8/D16, Futaba S-FHSS, Hitec, RadioLink and other older protocols | ❌ No — needs an add-on module | ✅ Yes |
+
+The sim works on either version, because USB joystick mode doesn't use the radio chip. That's why the mismatch can hide for weeks of sim practice.
+
+**Rule: the radio's protocol must match the drone's receiver.** Almost every new beginner whoop ships with an ELRS receiver, so buy the ELRS radio.
+
+#### How to check before buying
+
+| Where | What to look for |
+|---|---|
+| Product listing | The variant you select must say **ELRS**. Watch for "CC2500," "Multi" or "4-in-1" in the variant name. Re-check the cart before paying. |
+| Drone listing | The receiver option you select (often a "Choose receiver" dropdown) must say **ELRS**, matching the radio |
+
+#### How to check a radio you already have
+
+| Check | ELRS radio | CC2500 radio |
+|---|---|---|
+| Box or label | Says "ELRS 2.4GHz" | Says "CC2500" |
+| `SYS` → `HARDWARE` → Internal RF type | CRSF | MULTI |
+| Long-press `SYS` → `TOOLS` → ExpressLRS | Loads and shows a version number | Stuck on "Loading" forever |
+
+Don't try to "fix" a CC2500 radio by switching Internal RF from MULTI to CRSF. The setting can't change the chip; the ExpressLRS menu just hangs. Also make sure the drone's box is the one that says ELRS. Both boxes can mention 2.4GHz.
+
+#### If you already bought the wrong one
+
+| Fix | Approx. cost (US, checked 2026-10-11) | Tradeoff |
+|---|---|---|
+| ELRS Nano module in the radio's back bay (e.g. RadioMaster Ranger Nano) | ~$52 | Keeps your radio and sim setup; adds a module on the back |
+| Exchange or replace with the ELRS version (e.g. RadioMaster Pocket M2 ELRS) | $71.50 | Cleanest result; costs barely more than the module |
+| Keep the CC2500 radio for sims only | — | Still need an ELRS radio or module to fly
 
 ### Alternative considered: Jumper Bumblebee
 
-Revisited after the Classic-mode limitation above became clear. Note up front: "analog vs. digital" describes the video system (goggles/VTX), not the radio — both the Pocket and the Bumblebee are plain ELRS transmitters and work fine with an analog setup.
+Revisited after the Classic-mode limitation above became clear. Note up front: "analog vs. digital" describes the video system (goggles/VTX), not the radio — both the Pocket (ELRS version) and the Bumblebee are ELRS transmitters and work fine with an analog setup. The Bumblebee is ELRS-only; the Pocket is also sold as a CC2500 version that can't fly ELRS drones (see the warning above).
 
 | | RadioMaster Pocket 2 | Jumper Bumblebee |
 |---|---|---|
 | Firmware | EdgeTX (preinstalled) | EdgeTX (preinstalled) |
 | MCU / flash | STM32F407xE, 512KB — compiles out Advanced USB Joystick from 2.11 on (see above) | STM32F407VGT6, 1MB — likely keeps Advanced mode available |
-| Internal RF power | ELRS 2.4GHz, standard power; external Nano module bay for more | Built-in ELRS up to 1W (1000mW), no module needed |
+| Internal RF power | ELRS 2.4GHz, standard power (ELRS version only; CC2500 version can't fly ELRS); external Nano module bay for more | Built-in ELRS up to 1W (1000mW), no module needed |
 | Gimbals (stock) | Hall-effect (X5 Nano, quad ball-bearing) — reviewed on par with the Jumper T-Lite V2 | Hall-effect (RDC50) — Jumper's in-house unit, similar tier |
 | Gimbal upgrade path | **AG01 Nano**, $59.99/pair — CNC aluminum, reviewed as a real step up from stock | No equivalent upgrade part found |
 | Screen | 128×64 monochrome LCD | 1.3" OLED, 128×64 |
@@ -172,12 +210,14 @@ Reading capability *and* live values separately is what distinguishes "not confi
 
 ## Lessons for next time
 
+0. **Match the radio's protocol to the drone's receiver before buying.** Check the variant name in the cart (ELRS vs CC2500) for both the radio and the drone. Sim practice can't reveal a mismatch, because USB joystick mode doesn't use the radio chip.
 1. If a flashing tool throws a DFU-specific error, **check the actual USB VID:PID and interface class first** (Device Manager or equivalent) before touching driver bindings. `0483:DF11` = DFU, `0483:5720` = Mass Storage — two unrelated device modes, not two states of the same one.
 2. **Zadig is not a general fix.** It rebinds drivers, and pointing it at a non-DFU device actively breaks a working path. Never apply it to a HID game controller.
 3. **Measure before concluding.** Hours went into diagnoses built on a test where the sticks weren't being moved, and another that assumed no SD card was inserted. Confirm the input to a test before trusting its output.
 
 ## Open items
 
+0. **This build's radio is the CC2500 version and can't bind the ELRS Meteor75 Pro II.** Waiting on ELRS hardware (an ELRS Nano module or an ELRS radio). See [Buy the ELRS version](#warning-buy-the-elrs-version-not-the-cc2500-version).
 1. **Switch → button mapping not yet done on 2.12.4.** The 2026-09-22 attempt used Advanced mode, which no longer exists here. Redo it the Classic way on model `000`: mix a 2-position switch onto CH9, check the radio's **Channel Monitor** (`MDL` → Channels) shows CH9 swinging between −100 and +100, then confirm button 1 presses in Windows.
 2. **Firmware version and model save not yet verified on-device.** Confirm by connecting as USB Storage and reading `RADIO/radio.yml` (should report `semver: 2.12.4`) and the `MODELS/` folder (should contain the `000` model).
 3. **Sticks not yet re-verified on 2.12.4.** They were confirmed on 2.10.6 (four axes at full range, read from Windows with `joyGetPosEx`). Repeat that check while actually moving the sticks.

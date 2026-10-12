@@ -5,7 +5,8 @@
 - Original plan was the **Meteor75 Pro** ($109.99) — found sold out across BetaFPV's own store, RaceDayQuads, and Pyrodrone (only digital HD/O4 variants existed elsewhere, and those were sold out too).
 - **Meteor75 Pro II** is the current, in-stock successor — arguably better spec for the same/lower price. Chose the **analog** VTX version to match the SKY04X Pro goggles.
 - **Developer Kit vs. Quadcopter:** the bundle defaulted to "Developer Kit" (unassembled components requiring soldering) at the same price as "Quadcopter" (pre-built, ready to fly). Since the goal is flying immediately, chose **Quadcopter**. Final confirmed order variant ID: `44333605945478`.
-- Confirmed compatible with the RadioMaster Pocket 2 (built-in ELRS 2.4GHz binds directly to the drone's onboard ELRS receiver — no extra module needed) and the Skyzone SKY04X Pro (analog VTX matches the goggles' native analog receiver; the separate "Pro II O4" digital variant would not have worked here).
+- **Receiver: ELRS 2.4GHz only.** The analog Meteor75 Pro II comes with an onboard ELRS receiver. It binds directly to an **ELRS** radio with no extra module. It does **not** bind to a CC2500 radio — and this build's Pocket turned out to be the CC2500 version, so it can't fly this drone without an ELRS module. Check that your radio is the ELRS version before buying (see [Controller Choice](01-controller-choice.md#warning-buy-the-elrs-version-not-the-cc2500-version)).
+- Compatible with the Skyzone SKY04X Pro (analog VTX matches the goggles' native analog receiver; the separate "Pro II O4" digital variant would not have worked here).
 
 ## Weight comparison across the Meteor75 analog lineup
 

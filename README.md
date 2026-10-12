@@ -2,6 +2,18 @@
 
 A from-scratch analog FPV starter path: RadioMaster Pocket 2 controller → PC sim practice → real analog goggles and whoop. Written up as a reusable guide for anyone starting the same way.
 
+> ⚠️ **Before you buy: get the ELRS version of the radio.** The RadioMaster Pocket is also sold as a CC2500 version that looks the same but can't bind to an ELRS drone like the Meteor75 Pro II. Sim practice won't reveal the mismatch. Check the variant name in your cart for both the radio and the drone. Details in [Controller Choice](docs/01-controller-choice.md#warning-buy-the-elrs-version-not-the-cc2500-version).
+
+## Recommended starter kit
+
+| Component | Pick | Must match |
+|---|---|---|
+| Radio | RadioMaster Pocket 2 — **ELRS version** | ELRS, to bind the drone's ELRS receiver |
+| Drone | BetaFPV Meteor75 Pro II — **analog** | Analog video, to match the goggles |
+| Goggles | Skyzone SKY04X Pro | Analog receiver, to see the drone's video |
+
+Batteries and charger used in this build: LAVA II 1S 580mAh packs and the BetaFPV 6-port 1S charger (details in [section 5](docs/05-drone-battery-spares.md)).
+
 ## Why this path
 
 Analog FPV (SteadyView-class video) is the cheapest, most beginner-friendly way into the hobby — lower latency, cheaper goggles and VTX gear, and a mature parts/secondhand ecosystem, versus locking into a pricier DJI O3/O4 or HDZero digital system on day one.
@@ -10,7 +22,7 @@ Analog FPV (SteadyView-class video) is the cheapest, most beginner-friendly way 
 
 | # | Section | Covers |
 |---|---|---|
-| 1 | [Controller Choice](docs/01-controller-choice.md) | RadioMaster Pocket 2, factory firmware limitation, EdgeTX flashing, DFU vs. mass-storage trap, USB Joystick config |
+| 1 | [Controller Choice](docs/01-controller-choice.md) | RadioMaster Pocket 2, ELRS vs CC2500 versions (buy ELRS), factory firmware limitation, EdgeTX flashing, DFU vs. mass-storage trap, USB Joystick config |
 | 2 | [Sim Choice, Setup & Calibration](docs/02-sim-setup.md) | Uncrashed and Liftoff: Micro Drones, radio-to-sim binding, in-sim keys, sim-side throttle softening, AutoHotkey switch bridge |
 | 3 | [Analog vs. Digital](docs/03-analog-vs-digital.md) | Why analog over DJI O3/O4 and HDZero — mainly price |
 | 4 | [Goggle Choice](docs/04-goggle-choice.md) | Skyzone SKY04X Pro vs. HDZero Goggle 2 (close second) vs. DJI Goggles 2 |
@@ -20,7 +32,7 @@ Analog FPV (SteadyView-class video) is the cheapest, most beginner-friendly way 
 
 | Component | Choice |
 |---|---|
-| Controller | RadioMaster Pocket 2, EdgeTX 2.12.4 "Queen Anne's Revenge" |
+| Controller | RadioMaster Pocket 2, EdgeTX 2.12.4 "Queen Anne's Revenge" — CC2500 version, so ELRS hardware needed to fly |
 | Sims | Uncrashed (Steam), Liftoff: Micro Drones (Steam) |
 | Video system | Analog (SteadyView-class) |
 | Goggles | Skyzone SKY04X Pro |
@@ -46,6 +58,7 @@ Sim-trained on Uncrashed, hardware purchased and in hand or en route, adding Lif
 
 **Open items** (details in [Controller Choice](docs/01-controller-choice.md#open-items)):
 
+0. All hardware arrived 2026-10-11, but the radio is the CC2500 version and can't bind the ELRS Meteor75 Pro II. Waiting on ELRS hardware before first flight.
 1. Switch → button mapping, the Classic-mode way: a switch mixed onto CH9+ shows up as button 1+.
 2. On-device check that the radio reports 2.12.4 and model `000` saved.
 3. Sticks were verified on 2.10.6 (four axes at full range, read from Windows); re-check on 2.12.4.
