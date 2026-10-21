@@ -4,3 +4,13 @@
 
 # Personal chat exports (contain private sections). Never commit.
 fpv-drone-export.md
+
+# Secrets, keys, logs, device dumps and local AI settings
+.env
+.env.*
+*.log
+*logcat*
+*bugreport*
+*.pem
+*.key
+.claude/settings.local.json
