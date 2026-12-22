@@ -62,3 +62,9 @@ Sim-trained on Uncrashed, hardware purchased and in hand or en route, adding Lif
 1. Switch → button mapping, the Classic-mode way: a switch mixed onto CH9+ shows up as button 1+.
 2. On-device check that the radio reports 2.12.4 and model `000` saved.
 3. Sticks were verified on 2.10.6 (four axes at full range, read from Windows); re-check on 2.12.4.
+
+## License
+
+[CC BY 4.0](LICENSE). Use it, change it or sell it, as long as you give credit and say if you changed it. Credit it like this:
+
+> FPV Starter Kit by Paolo Bonaccorsi (somehippie), https://github.com/somehippie/fpv-starter-kit, CC BY 4.0
